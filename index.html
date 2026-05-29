@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Momentum Tasks</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=3" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">M</span>
+          <div>
+            <h1>Momentum</h1>
+            <p>Finish what matters.</p>
+          </div>
+        </div>
+
+        <nav class="nav-tabs" aria-label="Task views">
+          <button class="nav-tab active" type="button" data-filter="all">
+            <span class="icon" aria-hidden="true">T</span>
+            Tasks
+          </button>
+          <button class="nav-tab" type="button" data-filter="important">
+            <span class="icon" aria-hidden="true">*</span>
+            Important
+          </button>
+          <button class="nav-tab" type="button" data-filter="overdue">
+            <span class="icon" aria-hidden="true">!</span>
+            Overdue
+          </button>
+        </nav>
+
+        <section class="progress-panel" aria-label="Progress summary">
+          <div class="progress-header">
+            <span>Today's momentum</span>
+            <strong id="completion-rate">0%</strong>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <span id="progress-fill"></span>
+          </div>
+          <div class="streak-grid">
+            <div>
+              <strong id="completed-count">0</strong>
+              <span>done</span>
+            </div>
+            <div>
+              <strong id="reward-count">0</strong>
+              <span>rewards</span>
+            </div>
+          </div>
+        </section>
+      </aside>
+
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Task command center</p>
+            <h2>Make progress visible</h2>
+          </div>
+          <div class="topbar-actions">
+            <button id="reward-center-button" class="secondary-action" type="button">
+              Rewards
+            </button>
+            <button id="add-task-button" class="primary-action" type="button">
+              <span aria-hidden="true">+</span>
+              Add task
+            </button>
+          </div>
+        </header>
+
+        <section class="focus-strip" aria-label="Motivation">
+          <div>
+            <span class="focus-label">Next best move</span>
+            <p id="focus-message">Add your first task and give yourself a clear win.</p>
+          </div>
+          <div class="reward-meter" aria-label="Reward points">
+            <span id="points-value">0</span>
+            <small>focus points</small>
+          </div>
+        </section>
+
+        <form id="task-form" class="task-form" aria-label="Add a task">
+          <label>
+            <span>Task</span>
+            <input id="task-title" type="text" placeholder="Prepare client update" required />
+          </label>
+          <label>
+            <span>Due date</span>
+            <input id="task-date" type="date" />
+          </label>
+          <label>
+            <span>Priority</span>
+            <select id="task-priority">
+              <option value="normal">Normal</option>
+              <option value="important">Important</option>
+            </select>
+          </label>
+          <button class="submit-task" type="submit">Save</button>
+        </form>
+
+        <section class="task-board" aria-live="polite">
+          <div class="section-heading">
+            <div>
+              <h3 id="task-section-title">Tasks that need to be done</h3>
+              <p id="task-section-subtitle">Organized by urgency so the next action is obvious.</p>
+            </div>
+          </div>
+          <div id="task-list" class="task-list"></div>
+        </section>
+      </section>
+    </main>
+
+    <div id="game-modal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="game-title">
+      <div class="modal-backdrop" data-close-modal></div>
+      <section class="game-panel">
+        <header class="game-header">
+          <div>
+            <p class="eyebrow">Reward unlocked</p>
+            <h2 id="game-title">Memory Sprint</h2>
+          </div>
+          <button class="icon-button" type="button" data-close-modal aria-label="Close game">x</button>
+        </header>
+        <div class="reward-toolbar">
+          <label>
+            <span>Difficulty</span>
+            <select id="game-difficulty">
+              <option value="easy">Easy</option>
+              <option value="medium">Medium</option>
+              <option value="hard">Hard</option>
+            </select>
+          </label>
+          <div class="modal-wallet" aria-label="Available focus points">
+            <span id="modal-points-value">0</span>
+            <small>focus points</small>
+          </div>
+        </div>
+        <div id="game-picker" class="game-picker" aria-label="Choose a minigame"></div>
+        <p id="game-copy" class="game-copy">Match every symbol to bank focus points for the next task.</p>
+        <div id="game-area" class="game-area" aria-label="Minigame area"></div>
+        <section class="shop-panel" aria-label="Focus shop">
+          <div class="section-heading compact-heading">
+            <div>
+              <h3>Focus shop</h3>
+              <p>Spend points on more games and useful upgrades.</p>
+            </div>
+          </div>
+          <div id="shop-list" class="shop-list"></div>
+        </section>
+        <footer class="game-footer">
+          <span id="game-status">Pick two tiles.</span>
+          <button id="new-game" class="secondary-action" type="button">New puzzle</button>
+        </footer>
+      </section>
+    </div>
+
+    <script src="script.js?v=3"></script>
+  </body>
+</html>
